@@ -1,0 +1,28 @@
+:root {
+  --color-bg: #0a0a0c;
+  --color-surface: #141418;
+  --color-surface-raised: #1c1c22;
+  --color-border: #2a2a33;
+  --color-text: #ececf1;
+  --color-text-muted: #8d8d99;
+  --color-accent: #3d5afe;
+  --color-accent-alt: #5b21b6;
+  --gradient-accent: linear-gradient(135deg, var(--color-accent), var(--color-accent-alt));
+  --glow-accent: 0 0 32px rgb(61 90 254 / 35%);
+
+  --font-display: "Bebas Neue", "Syne", sans-serif;
+  --font-heading: "Syne", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 7rem;
+
+  --radius: 1rem;
+  --content-width: 72rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration: 0.5s;
+}

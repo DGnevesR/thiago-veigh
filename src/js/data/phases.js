@@ -1,0 +1,86 @@
+export const phases = [
+  {
+    id: "raizes-itapevi",
+    number: 1,
+    period: "Origens",
+    title: "As Raízes em Itapevi",
+    subtitle: "Origens & Juventude",
+    summary:
+      "A infância e juventude na Zona Oeste da Grande SP, a rotina de trabalho na periferia, o contexto familiar e as primeiras referências culturais e musicais antes da música profissional.",
+    paragraphs: [],
+    highlights: ["Itapevi, Grande SP", "Rotina de trabalho", "Primeiras referências musicais"],
+    media: { image: null, caption: "Foto de Itapevi / acervo pessoal" },
+  },
+  {
+    id: "duo-constelacao",
+    number: 2,
+    period: "2018–2019",
+    title: "Os Primeiros Passos e o Duo Constelação",
+    subtitle: "Composições, batalhas e carreira solo",
+    summary:
+      "O início das composições, a formação do duo R&B/Rap Constelação ao lado de Heitor, as batalhas locais e a decisão de migrar para a carreira solo.",
+    paragraphs: [],
+    highlights: ["Duo Constelação", "Heitor", "Batalhas locais", "Decisão pela carreira solo"],
+    media: { image: null, caption: "Constelação nos primeiros shows" },
+  },
+  {
+    id: "alianca-supernova",
+    number: 3,
+    period: "2020–2021",
+    title: "A Aliança com a Supernova",
+    subtitle: "Singles iniciais",
+    summary:
+      "A conexão com o produtor Nagalli, o nascimento do selo Supernova Entertainment, a identidade sonoro-visual entre R&B e Trap e os primeiros lançamentos marcantes.",
+    paragraphs: [],
+    highlights: ["Nagalli", "Supernova Entertainment", "Mandrake", "Bandeca"],
+    media: { image: null, caption: "Estúdio Supernova" },
+  },
+  {
+    id: "dos-predios",
+    number: 4,
+    period: "2022",
+    title: "Dos Prédios e a Afirmação Nacional",
+    subtitle: "Álbum de estreia",
+    summary:
+      "O lançamento do álbum de estreia Dos Prédios, hits instantâneos como Novo Balanço e Devaneios, o conceito visual dos blocos urbanos e a ascensão nas paradas nacionais.",
+    paragraphs: [],
+    highlights: ["Dos Prédios", "Novo Balanço", "Devaneios"],
+    media: { image: null, caption: "Arte conceitual de Dos Prédios" },
+  },
+  {
+    id: "dos-predios-deluxe",
+    number: 5,
+    period: "2023",
+    title: "O Recorde Histórico",
+    subtitle: "Dos Prédios Deluxe",
+    summary:
+      "O marco do Dos Prédios Deluxe, maior estreia da história do Spotify Brasil na época, com mais de 6,5 milhões de streams nas primeiras 24h, e a entrada no Top 50 Global com Engana Dizendo Que Ama.",
+    paragraphs: [],
+    highlights: ["6,5 mi de streams em 24h", "Top 50 Global Spotify", "Engana Dizendo Que Ama"],
+    media: { image: null, caption: "Dos Prédios Deluxe" },
+  },
+  {
+    id: "turnes-festivais",
+    number: 6,
+    period: "2023–2024",
+    title: "Turnês Internacionais e Grandes Festivais",
+    subtitle: "Banda ao vivo, Europa e EUA",
+    summary:
+      "A expansão do show com banda ao vivo, a turnê pela Europa e Estados Unidos e apresentações em grandes palcos como The Town e Rock in Rio.",
+    paragraphs: [],
+    highlights: ["Banda ao vivo", "Europa e EUA", "The Town", "Rock in Rio"],
+    media: { image: null, caption: "Palco principal" },
+  },
+  {
+    id: "imperio-supernova",
+    number: 7,
+    period: "2025–Presente",
+    title: "O Império Supernova e a Era Atual",
+    subtitle: "Empresário, mentor e novos caminhos",
+    summary:
+      "A visão de Veigh como empresário e mentor da cena, o fortalecimento dos artistas do selo, colaborações internacionais e os novos caminhos estéticos da discografia.",
+    paragraphs: [],
+    highlights: ["Mentoria", "Artistas Supernova", "Colaborações internacionais"],
+    media: { image: null, caption: "Supernova hoje" },
+  },
+];
