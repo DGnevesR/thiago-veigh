@@ -2,45 +2,142 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Veigh — Dos Prédios para o Mundo</title>
-  <meta name="description" content="Biografia interativa de Thiago Veigh em 7 fases.">
+  <meta name="description" content="A trajetória de Thiago Veigh em sete capítulos: de Itapevi aos palcos internacionais.">
+  <meta name="theme-color" content="#0a0a0c">
+  <meta property="og:title" content="Veigh — Dos Prédios para o Mundo">
+  <meta property="og:description" content="A trajetória de Thiago Veigh em sete capítulos: de Itapevi aos palcos internacionais.">
+  <meta property="og:type" content="website">
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Syne:wght@600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="src/css/tokens.css">
-  <link rel="stylesheet" href="src/css/base.css">
-  <link rel="stylesheet" href="src/css/components.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="src/css/main.css">
 </head>
 <body>
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <a class="skip-link" href="#trajetoria">Pular para a trajetória</a>
 
-  <header class="hero" id="inicio">
-    <div class="hero__glow" aria-hidden="true"></div>
-    <h1 class="hero__title">VEIGH</h1>
-    <p class="hero__subtitle">Dos Prédios para o Mundo</p>
-    <a class="button button--primary" href="#trajetoria">Explorar Trajetória</a>
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <div class="site-header__identity"><a class="site-header__brand" href="#inicio" aria-label="Veigh, voltar ao início">VEIGH</a><span class="site-header__section caps" id="headerSection" aria-hidden="true">Início</span></div>
+      <button class="menu-toggle caps" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+      <nav class="site-nav" id="siteNav" aria-label="Principal">
+        <ul class="site-nav__list caps">
+          <li><a class="site-nav__link" href="#trajetoria">Trajetória</a></li>
+          <li><a class="site-nav__link" href="#galeria">Linha do tempo</a></li>
+          <li><a class="site-nav__link" href="#discografia">Discografia</a></li>
+          <li><a class="site-nav__link" href="#ouca">Ouça</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-header__progress" aria-hidden="true"></div>
   </header>
 
   <main>
-    <section class="section" id="trajetoria">
-      <h2 class="section__title">Trajetória em 7 fases</h2>
-      <nav class="phase-nav" id="phaseNav" aria-label="Fases da trajetória"></nav>
-      <div class="timeline" id="timeline"></div>
+    <section class="hero" id="inicio" aria-label="Apresentação">
+      <div class="hero__portrait" id="heroPortrait"></div>
+      <div class="container hero__inner">
+        <div class="hero__stage">
+          <div class="hero__intro">
+            <p class="hero__tagline">Dos Prédios<br><em>para o Mundo</em></p>
+            <p class="hero__text">De Itapevi aos maiores palcos do mundo, em sete capítulos.</p>
+            <a class="button button--solid" href="#trajetoria">
+              Explorar trajetória
+              <svg class="icon-down" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></svg>
+            </a>
+          </div>
+          <div class="hero__aside caps">
+            <p class="hero__hint"><span class="hero__hint-mouse">Passe o cursor sobre o retrato</span><span class="hero__hint-touch">Arraste o dedo sobre o retrato</span></p>
+            <p class="hero__credit" id="heroCredit"></p>
+          </div>
+        </div>
+        <h1 class="hero__wordmark" id="heroWordmark" aria-label="Veigh"><span class="hero__wordmark-text" aria-hidden="true">VEIGH</span></h1>
+      </div>
     </section>
 
-    <section class="section" id="discografia">
-      <h2 class="section__title">Discografia</h2>
-      <div class="release-grid" id="releaseGrid"></div>
+    <section class="marquee" id="marquee" aria-label="Dos Prédios para o Mundo">
+      <div class="marquee__sticky">
+        <div class="marquee__rows" id="marqueeRows" aria-hidden="true"></div>
+        <figure class="marquee__photo" id="marqueePhoto"></figure>
+      </div>
     </section>
 
-    <section class="section" id="player">
-      <h2 class="section__title">Vibe de Áudio</h2>
-      <div class="player" id="player-root"></div>
+    <section class="section manifesto" aria-label="Manifesto">
+      <div class="container">
+        <p class="manifesto__text" id="manifesto"></p>
+      </div>
+    </section>
+
+    <section class="section journey" id="trajetoria" aria-labelledby="journey-title">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" id="journey-title">Do térreo <em>ao topo</em></h2>
+          <p class="section-lead">Sete capítulos da vida e da carreira de Thiago Veigh, de Itapevi aos palcos internacionais. Cada andar acende uma nova fase.</p>
+        </header>
+        <div class="journey__layout">
+          <nav class="floor-nav" id="floorNav" aria-label="Capítulos da trajetória"></nav>
+          <div class="chapters" id="chapters"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chrono" id="galeria" aria-labelledby="chrono-title">
+      <div class="chrono__sticky">
+        <header class="chrono__head container">
+          <div>
+            <h2 class="section-title" id="chrono-title">Linha <em>do tempo</em></h2>
+            <button class="text-link chrono__gallery-button" type="button" id="openGallery">Ver todas as fotos</button>
+          </div>
+          <p class="section-lead">Datas, lugares e momentos que marcaram a carreira, em ordem. Role para avançar.</p>
+        </header>
+        <div class="chrono__viewport" id="timeline"></div>
+      </div>
+    </section>
+
+    <section class="section section--paper sheet" id="discografia" aria-labelledby="discography-title">
+      <div class="container">
+        <header class="section-head section-head--split">
+          <h2 class="section-title" id="discography-title">Disco<em>grafia</em></h2>
+          <p class="section-lead">Os álbuns e as faixas que marcam cada era.</p>
+        </header>
+        <div class="releases" id="releases"></div>
+      </div>
+    </section>
+
+    <section class="section listen sheet" id="ouca" aria-labelledby="listen-title">
+      <div class="container">
+        <header class="section-head section-head--split">
+          <h2 class="section-title" id="listen-title">Top 10 <em>mais ouvidas</em></h2>
+          <p class="section-lead">As dez faixas com mais streams no Spotify, incluindo participações. Escolha um disco: ele é tirado da capa e colocado no toca-discos para tocar uma prévia de 30 segundos.</p>
+        </header>
+      </div>
+      <div class="turntable-player" id="turntablePlayer" role="region" aria-label="Toca-discos com as dez músicas mais ouvidas"></div>
+      <div class="container">
+        <ul class="platforms" id="platforms" aria-label="Plataformas de streaming"></ul>
+      </div>
     </section>
   </main>
 
-  <footer class="footer" id="footer"></footer>
+  <footer class="site-footer" id="contato">
+    <div class="site-footer__panel">
+      <div class="site-footer__card">
+        <p class="site-footer__statement">Dos prédios <em>para o mundo.</em></p>
+        <div class="site-footer__grid" id="footerLinks"></div>
+        <a class="button button--ghost site-footer__top-link" href="#inicio">
+          Voltar ao topo
+          <svg class="icon-up" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/></svg>
+        </a>
+      </div>
+      <div class="site-footer__bottom container">
+        <p>© <span id="year">2026</span> Supernova Entertainment. Todos os direitos reservados.</p>
+        <p>Itapevi, São Paulo</p>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="mini-player" id="miniPlayer" aria-label="Tocando agora" hidden></aside>
 
   <script type="module" src="src/js/main.js"></script>
 </body>

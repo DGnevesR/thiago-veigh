@@ -1,28 +1,45 @@
 :root {
   --color-bg: #0a0a0c;
-  --color-surface: #141418;
-  --color-surface-raised: #1c1c22;
-  --color-border: #2a2a33;
-  --color-text: #ececf1;
-  --color-text-muted: #8d8d99;
-  --color-accent: #3d5afe;
-  --color-accent-alt: #5b21b6;
-  --gradient-accent: linear-gradient(135deg, var(--color-accent), var(--color-accent-alt));
-  --glow-accent: 0 0 32px rgb(61 90 254 / 35%);
+  --color-surface: #111114;
+  --color-surface-raised: #18181c;
+  --color-line: #232328;
+  --color-line-strong: #36363d;
+  --color-text: #f2f1ec;
+  --color-text-muted: #a2a2aa;
+  --color-text-subtle: #85858e;
+  --color-accent: #3d5cff;
+  --color-accent-strong: #2c49ea;
+  --color-accent-text: #8197ff;
+  --color-on-accent: #ffffff;
+  --color-paper: #ecebe6;
+  --color-paper-line: #d2d1ca;
+  --color-ink: #0a0a0c;
+  --color-ink-muted: #55555d;
+  --color-concrete: #2a2a30;
+  --color-window-off: #1c1c21;
+  --color-window-on: #ebe4cc;
 
-  --font-display: "Bebas Neue", "Syne", sans-serif;
-  --font-heading: "Syne", sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
+  --font-display: "Archivo", "Arial Narrow", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --stretch-tight: 62%;
+  --stretch-display: 78%;
+  --stretch-wordmark: 80%;
 
-  --space-1: 0.5rem;
-  --space-2: 1rem;
-  --space-3: 1.5rem;
-  --space-4: 2.5rem;
-  --space-5: 4rem;
-  --space-6: 7rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+  --text-2xl: clamp(1.75rem, 1.3rem + 1.6vw, 2.6rem);
+  --text-3xl: clamp(2.5rem, 1.6rem + 3.4vw, 5.25rem);
+  --tracking-caps: 0.09em;
 
-  --radius: 1rem;
-  --content-width: 72rem;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration: 0.5s;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --container: 90rem;
+  --header-height: 4rem;
+  --section-space: clamp(5.5rem, 11vw, 10rem);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }

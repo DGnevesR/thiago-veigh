@@ -1,0 +1,131 @@
+.marquee {
+  position: relative;
+  height: 240vh;
+  border-top: 1px solid var(--color-line);
+}
+
+.marquee__sticky {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.marquee__rows {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.marquee__row {
+  font-family: var(--font-display);
+  font-stretch: var(--stretch-display);
+  font-weight: 900;
+  font-size: clamp(4rem, 2rem + 9vw, 11rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.marquee__row--serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: normal;
+  text-transform: none;
+  color: var(--color-accent-text);
+}
+
+.marquee__photo {
+  position: relative;
+  z-index: 1;
+  width: min(92vw, 70rem);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  transform: scale(0.42);
+  will-change: transform;
+}
+
+.marquee__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+
+.marquee__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+  opacity: var(--shade, 0.45);
+}
+
+.manifesto {
+  border-top: 1px solid var(--color-line);
+}
+
+.manifesto__text {
+  max-width: 62rem;
+  margin-inline: auto;
+  font-family: var(--font-display);
+  font-stretch: var(--stretch-display);
+  font-weight: 800;
+  font-size: clamp(2.1rem, 1.2rem + 3.6vw, 5rem);
+  line-height: 1.02;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.manifesto__word {
+  opacity: 0.16;
+  transition: opacity 250ms ease;
+}
+
+.manifesto__word.is-lit {
+  opacity: 1;
+}
+
+.manifesto__word--em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: normal;
+  text-transform: none;
+  color: var(--color-accent-text);
+}
+
+@media (max-width: 48rem) {
+  .marquee {
+    height: 180vh;
+  }
+
+  .marquee__photo {
+    aspect-ratio: 4 / 5;
+    width: 86vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    height: auto;
+  }
+
+  .marquee__sticky {
+    position: relative;
+    height: auto;
+    padding-block: var(--section-space);
+  }
+
+  .marquee__photo {
+    transform: none;
+    width: min(92vw, 56rem);
+  }
+}
