@@ -1,7 +1,7 @@
 import { initPortraitReveal } from "./portraitReveal.js";
 
-const fitWordmark = (wordmark) => {
-  const text = wordmark.querySelector(".hero__wordmark-text");
+export const fitWordmark = (wordmark) => {
+  const text = wordmark.firstElementChild;
   let lastWidth = 0;
 
   const fit = (force = false) => {

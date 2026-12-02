@@ -7,7 +7,7 @@ import { renderMiniPlayer } from "./components/miniPlayer.js";
 import { createLightbox } from "./components/gallery.js";
 import { renderTimeline } from "./components/timeline.js";
 import { initHeader } from "./components/header.js";
-import { initHero } from "./components/hero.js";
+import { fitWordmark, initHero } from "./components/hero.js";
 import { renderFloorNav } from "./components/floorNav.js";
 import { renderChapters } from "./components/chapters.js";
 import { renderReleases } from "./components/releases.js";
@@ -35,4 +35,5 @@ renderMiniPlayer(byId("miniPlayer"), byId("turntablePlayer"), player, { hero: by
 renderPlatforms(byId("platforms"), streamingLinks);
 renderFooterLinks(byId("footerLinks"), linkGroups);
 initHeader(byId("siteHeader"));
+fitWordmark(byId("footerMark"));
 byId("year").textContent = new Date().getFullYear();

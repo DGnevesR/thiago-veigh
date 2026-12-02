@@ -164,7 +164,7 @@
 .turntable {
   position: relative;
   width: 100%;
-  height: min(70vh, 42rem);
+  height: min(42vh, 27rem);
   margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
   cursor: default;
 }

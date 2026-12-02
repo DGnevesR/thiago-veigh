@@ -1,5 +1,4 @@
-import { h, pad } from "../dom.js";
-import { icons } from "../icons.js";
+import { h, pad, prefersReducedMotion } from "../dom.js";
 
 const filters = [
   { id: "todos", label: "Todos", match: () => true },
@@ -9,38 +8,62 @@ const filters = [
 ];
 
 export const renderReleases = (container, releases, phases) => {
-  const chapterNumber = new Map(phases.map((phase) => [phase.id, phase.number]));
-
-  const previewImage = h("img", { class: "discs__preview-image", alt: "", decoding: "async" });
+  const previewFrame = h("div", { class: "discs__preview-frame" });
   const previewTitle = h("p", { class: "discs__preview-title" });
   const previewMeta = h("p", { class: "discs__preview-meta caps" });
-  const preview = h("figure", { class: "discs__preview", "aria-hidden": "true" }, h("div", { class: "discs__preview-frame" }, previewImage), h("figcaption", {}, previewTitle, previewMeta));
+  const previewCaption = h("figcaption", { class: "discs__preview-caption" }, previewTitle, previewMeta);
+  const preview = h("figure", { class: "discs__preview", "aria-live": "polite" }, previewFrame, previewCaption);
 
-  const show = (release) => {
-    if (release.cover) previewImage.src = release.cover;
-    previewImage.hidden = !release.cover;
+  let shownId = null;
+  let flip = 0;
+
+  const show = (release, animate = true) => {
+    if (shownId === release.id) return;
+    shownId = release.id;
+    const incoming = release.cover
+      ? h("img", { class: "discs__layer", src: release.cover, alt: `Capa de ${release.title}`, decoding: "async" })
+      : h("div", { class: `discs__layer discs__layer--blank release__cover--${release.coverTone}` }, h("span", { text: release.title }));
+    const outgoing = [...previewFrame.children];
+    flip += 1;
+    incoming.style.zIndex = String(flip);
+    previewFrame.append(incoming);
+    const reveal = () => {
+      incoming.classList.add("is-in");
+      outgoing.forEach((layer) => layer.classList.add("is-out"));
+      setTimeout(() => outgoing.forEach((layer) => layer.remove()), 900);
+    };
+    if (animate && !prefersReducedMotion()) requestAnimationFrame(() => requestAnimationFrame(reveal));
+    else {
+      incoming.classList.add("is-in", "is-instant");
+      outgoing.forEach((layer) => layer.remove());
+    }
+    previewCaption.classList.remove("is-swapping");
+    void previewCaption.offsetWidth;
+    previewCaption.classList.add("is-swapping");
     previewTitle.textContent = release.title;
     previewMeta.textContent = [release.type, release.year].filter(Boolean).join(" · ");
+    rows.forEach(({ release: item, button }) => {
+      if (item.id === release.id) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    });
   };
 
   const rows = releases.map((release, index) => {
-    const chapter = chapterNumber.get(release.phaseId);
-    const link = h(
-      "a",
-      { class: "discs__row", href: `#${release.phaseId}`, id: `disco-${release.id}` },
+    const button = h(
+      "button",
+      { class: "discs__row", type: "button", id: `disco-${release.id}`, "aria-label": `Mostrar capa de ${release.title}` },
       h("span", { class: "discs__index", text: pad(index + 1) }),
       release.cover ? h("img", { class: "discs__thumb", src: release.cover, alt: "", loading: "lazy", decoding: "async" }) : h("span", { class: "discs__thumb" }),
       h(
         "span",
         { class: "discs__text" },
-        h("span", { class: "discs__meta caps", text: [release.type, release.year, chapter && `Capítulo ${pad(chapter)}`].filter(Boolean).join(" · ") }),
+        h("span", { class: "discs__meta caps", text: [release.type, release.year].filter(Boolean).join(" · ") }),
         h("span", { class: "discs__title", text: release.title }),
       ),
-      h("span", { class: "discs__arrow", html: icons.arrowUpRight }),
+      h("span", { class: "discs__marker", "aria-hidden": "true" }),
     );
-    link.addEventListener("pointerenter", () => show(release));
-    link.addEventListener("focus", () => show(release));
-    return { release, item: h("li", {}, link) };
+    button.addEventListener("click", () => show(release));
+    return { release, button, item: h("li", {}, button) };
   });
 
   const list = h("ol", { class: "discs__list" }, rows.map((row) => row.item));
@@ -53,6 +76,7 @@ export const renderReleases = (container, releases, phases) => {
 
   function apply(id) {
     let first = null;
+    const animate = shownId !== null;
     tabs.forEach(({ filter, button }) => button.setAttribute("aria-pressed", String(filter.id === id)));
     const active = filters.find((filter) => filter.id === id);
     rows.forEach(({ release, item }) => {
@@ -60,7 +84,7 @@ export const renderReleases = (container, releases, phases) => {
       item.hidden = !visible;
       if (visible && !first) first = release;
     });
-    if (first) show(first);
+    if (first) show(first, animate);
   }
 
   container.append(

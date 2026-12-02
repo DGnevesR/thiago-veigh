@@ -279,8 +279,8 @@ export const createTurntableScene = async (container, { modelUrl, reducedMotion 
   const frame = () => {
     const wide = camera.aspect >= 1.15;
     const points = framePoints(wide);
-    new THREE.Box3().setFromPoints(points).getCenter(target);
-    const margin = wide ? { x: 0.94, y: 0.86 } : { x: 0.95, y: 0.8 };
+    new THREE.Box3().setFromPoints(framePoints(false)).getCenter(target);
+    const margin = wide ? { x: 0.94, y: 0.97 } : { x: 0.95, y: 0.8 };
     let low = 0.2;
     let high = 6;
     for (let i = 0; i < 28; i += 1) {

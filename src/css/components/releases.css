@@ -39,6 +39,9 @@
 }
 
 .discs__row {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
   display: grid;
   grid-template-columns: 2.5rem minmax(0, 1fr) auto;
   align-items: center;
@@ -76,13 +79,30 @@
   line-height: 1.05;
 }
 
-.discs__arrow svg {
-  width: 1.25rem;
-  height: 1.25rem;
-  color: var(--color-ink-muted);
+.discs__marker {
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 1px solid var(--color-ink-muted);
+  border-radius: 50%;
   transition:
-    transform 220ms var(--ease-out),
-    color 200ms ease;
+    background-color 250ms ease,
+    border-color 250ms ease,
+    transform 300ms var(--ease-out);
+}
+
+.discs__row[aria-current="true"] {
+  color: var(--color-accent-strong);
+  padding-left: 0.75rem;
+}
+
+.discs__row[aria-current="true"] .discs__marker {
+  background: var(--color-accent-strong);
+  border-color: var(--color-accent-strong);
+  transform: scale(1.35);
+}
+
+.discs__row:active {
+  transform: scale(0.995);
 }
 
 .discs__preview {
@@ -93,16 +113,67 @@
 }
 
 .discs__preview-frame {
+  position: relative;
   aspect-ratio: 1;
   overflow: hidden;
   background: var(--color-paper-line);
   border-radius: 1rem;
 }
 
-.discs__preview-image {
+.discs__layer {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  clip-path: inset(100% 0 0 0);
+  transform: scale(1.14);
+  transition:
+    clip-path 760ms var(--ease-in-out),
+    transform 1100ms var(--ease-out);
+}
+
+.discs__layer.is-in {
+  clip-path: inset(0 0 0 0);
+  transform: none;
+}
+
+.discs__layer.is-out {
+  transform: scale(0.96);
+  transition: transform 900ms var(--ease-out);
+}
+
+.discs__layer.is-instant {
+  transition: none;
+}
+
+.discs__layer--blank {
+  display: grid;
+  place-items: end start;
+  padding: 1.5rem;
+  background: var(--color-ink);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-stretch: var(--stretch-tight);
+  font-weight: 900;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+.discs__preview-caption.is-swapping > * {
+  animation: caption-in 520ms var(--ease-out) both;
+}
+
+.discs__preview-caption.is-swapping > :nth-child(2) {
+  animation-delay: 70ms;
+}
+
+@keyframes caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
 }
 
 .discs__preview-title {
@@ -115,14 +186,9 @@
 
 @media (hover: hover) and (pointer: fine) {
   .discs__row:hover {
-    padding-left: 0.75rem;
     color: var(--color-accent-strong);
   }
 
-  .discs__row:hover .discs__arrow svg {
-    color: var(--color-accent-strong);
-    transform: translate(3px, -3px);
-  }
 }
 
 @media (max-width: 48rem) {

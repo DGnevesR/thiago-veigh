@@ -217,10 +217,3 @@ main {
   background: var(--color-bg);
 }
 
-@media (min-width: 48.01rem) {
-  .site-footer {
-    position: sticky;
-    bottom: 0;
-    z-index: 0;
-  }
-}
